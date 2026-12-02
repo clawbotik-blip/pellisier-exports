@@ -13,6 +13,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1b33">
 <link rel="canonical" href="https://pellissierexports.com/">
+<link rel="alternate" hreflang="en" href="https://pellissierexports.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://pellissierexports.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://pellissierexports.com/">
 <meta property="og:url" content="https://pellissierexports.com/">
 <script type="application/ld+json">
 {
@@ -88,16 +91,19 @@
   .contact__list address { font-style: normal; }
   .contact__list a, .footer__contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .faq__note { margin-top: var(--s-6); }
-  .nav__call { margin-left: var(--s-5); margin-right: var(--s-4); }
+  .nav__call { margin-left: var(--s-4); margin-right: var(--s-4); }
+  .nav__lang { margin-left: var(--s-5); }
+  .nav__item--lang { display: none; }
+  @media (max-width: 1023px) { .nav__lang { display: none; } .nav__item--lang { display: block; } }
   .nav__callbtn { display: none; }
   @media (max-width: 1279px) { .nav__call { display: none; } }
-  @media (max-width: 1279px) { .nav__callbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; margin-right: var(--s-2); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); } }
+  @media (max-width: 1023px) { .nav__callbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; margin-right: var(--s-2); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); } }
   @media (max-width: 1023px) { .split-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
   @media (min-width: 640px) and (max-width: 1279px) { #freight { --h: 2 } }
   @media (min-width: 640px) and (max-width: 1023px) { .split-photo { aspect-ratio: 21 / 9; } }
   @media (max-width: 639px) { #freight .panel { --p-h: 280px; } #freight { --hm: 2 } #services:not(.is-live) .mo-pc__visual > img { aspect-ratio: 16 / 10; max-height: none; } #services:not(.is-live) { min-height: calc(2 * 100lvh); }
     #questions .faq > .faq__item { padding: var(--s-3) 0; } #questions .faq__note { margin-top: var(--s-4); }
-    .contact__list { gap: var(--s-2); } .contact__hours-h { margin-top: var(--s-5) !important; } #quote .field { margin-bottom: 0; }
+    .contact__list { gap: var(--s-2); } .contact__list dd a, .footer__contact a { position: relative; } .contact__list dd a::before, .footer__contact a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); } .contact__hours-h { margin-top: var(--s-5) !important; } #quote .field { margin-bottom: 0; }
     #markets .split-photo, #compliance .split-photo { aspect-ratio: 21 / 9; } #markets .rows__name small, #compliance .rows__name small { display: none; } }
   @media (max-width: 399px) { .closing .btn--xl { white-space: normal; height: auto; min-height: var(--btn-h, 44px); text-align: left; } }
 </style>
@@ -134,8 +140,10 @@
       <div class="nav__item"><a class="nav__link" href="#freight">Freight</a></div>
       <div class="nav__item"><a class="nav__link" href="#compliance">Compliance</a></div>
       <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+      <div class="nav__item nav__item--lang"><a class="nav__link" href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></div>
     </nav>
     <div class="nav__actions">
+      <a class="nav__link nav__lang" href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
       <a class="nav__link nav__call" href="tel:+17479226202">Call (747) 922-6202</a>
       <a class="btn btn--primary" href="#quote">Request an export quote</a>
     </div>
@@ -337,8 +345,8 @@
           <div><dt>Quotes and sales</dt><dd><a href="mailto:sales@pellissierexports.com">sales@pellissierexports.com</a></dd></div>
           <!-- TODO: WECHAT_ID: put the WeChat ID in the dd and remove "hidden" -->
           <div hidden data-todo="WECHAT_ID"><dt>WeChat</dt><dd></dd></div>
-          <!-- TODO: WHATSAPP_NUMBER: put the number in the link (https://wa.me/1XXXXXXXXXX) and the dd, and remove "hidden" -->
-          <div hidden data-todo="WHATSAPP_NUMBER"><dt>WhatsApp</dt><dd><a href=""></a></dd></div>
+          <!-- TODO: WHATSAPP_NUMBER: put <a href="https://wa.me/1XXXXXXXXXX">number</a> in the dd and remove "hidden" -->
+          <div hidden data-todo="WHATSAPP_NUMBER"><dt>WhatsApp</dt><dd></dd></div>
           <div><dt>Office</dt><dd><address>325 Lincoln Ave, Glendale, CA 91205</address></dd></div>
         </dl>
         <h3 class="contact__hours-h">Business hours, Pacific time</h3>
@@ -371,7 +379,7 @@
         </div>
         <div class="span-2 start-7 footer__col"><h3>Services</h3><ul><li><a href="#services">Buyer search</a></li><li><a href="#freight">Freight</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Exporting</h3><ul><li><a href="#compliance">Filings</a></li><li><a href="#questions">Questions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#markets">Products</a></li><li><a href="mailto:info@pellissierexports.com">Email us</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#markets">Products</a></li><li><a href="mailto:info@pellissierexports.com">Email us</a></li><li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Pellissier Exports, Inc. · 325 Lincoln Ave, Glendale, CA 91205 · General information, not legal advice.</span>
